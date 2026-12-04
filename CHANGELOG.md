@@ -1,3 +1,10 @@
+# 10.5.0
+## SDK Versions
+- Android [16.7.0]
+- iOS [15.10.1]
+ 
+## Changed
+- `ChatViewController` functions now return Future<void>, so callers can await the native response and catch platform errors. See a migration guide.
 # 10.4.0
 ## SDK Versions
 - Android [16.7.0]
