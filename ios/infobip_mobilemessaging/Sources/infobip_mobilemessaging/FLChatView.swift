@@ -166,6 +166,8 @@ public class FLChatView: NSObject, FlutterPlatformView {
             setWidgetTheme(call: call, result: result)
         case "sendChatMessage":
             sendChatMessage(call: call, result: result)
+        case "sendChatMessageDraft":
+            sendChatMessageDraft(call: call, result: result)
         case "setExceptionHandler":
             setExceptionHandler(call: call, result: result)
         case "isMultithread":
@@ -180,7 +182,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
         if let language = call.arguments as? String, !language.isEmpty {
             _vc.setLanguage(MMLanguage.mapLanguage(from: language)) { error in
                 if let error = error {
-                    result(FlutterError(code: String(error.code), message: error.description, details: error))
+                    result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                     return
                 }
                 result(Constants.resultSuccess)
@@ -196,7 +198,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
            let allMultiThreadStrategy = args["allMultiThreadStrategy"] as? Bool {
             _vc.sendContextualData(data, multiThreadStrategy: allMultiThreadStrategy ? .ALL : .ACTIVE) { error in
                 if let error = error {
-                    result(FlutterError(code: String(error.code), message: error.description, details: error))
+                    result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                     return
                 }
                 result(Constants.resultSuccess)
@@ -219,7 +221,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
         if let widgetTheme = call.arguments as? String, !widgetTheme.isEmpty {
             _vc.setWidgetTheme(widgetTheme) { error in
                 if let error = error {
-                    result(FlutterError(code: String(error.code), message: error.description, details: error))
+                    result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                     return
                 }
                 result(Constants.resultSuccess)
@@ -235,7 +237,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
             if let message = args["message"] as? String {
                 _vc.send(message.livechatBasicPayload) { error in
                     if let error = error {
-                        result(FlutterError(code: String(error.code), message: error.description, details: error))
+                        result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                         return
                     }
                     result(Constants.resultSuccess)
@@ -253,7 +255,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
                 
                 _vc.send(MMLivechatBasicPayload(fileName: "\(fileName).\(mimeType)", data: data)) { error in
                     if let error = error {
-                        result(FlutterError(code: String(error.code), message: error.description, details: error))
+                        result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                         return
                     }
                     result(Constants.resultSuccess)
@@ -270,7 +272,7 @@ public class FLChatView: NSObject, FlutterPlatformView {
         if let draft = call.arguments as? String, !draft.isEmpty {
             _vc.send(draft.livechatDraftPayload) { error in
                 if let error = error {
-                    result(FlutterError(code: String(error.code), message: error.description, details: error))
+                    result(FlutterError(code: String(error.code), message: error.description, details: error.description))
                     return
                 }
                 result(Constants.resultSuccess)

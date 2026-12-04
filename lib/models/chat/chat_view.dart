@@ -123,13 +123,13 @@ class ChatViewController {
   /// It does nothing if widget is not multithread.
   /// All multi-thread chat destinations:
   /// LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
-  void showThreadsList() async {
-    await _channel.invokeMethod('showThreadsList');
-  }
+  void showThreadsList() => unawaited(_channel.invokeMethod<void>('showThreadsList'));
 
   /// Set the language of the chat.
   /// Parameter [language] in locale format e.g.: en-US
-  void setLanguage(String language) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> setLanguage(String language) async {
     await _channel.invokeMethod('setLanguage', language);
   }
 
@@ -139,7 +139,9 @@ class ChatViewController {
   /// See [ChatViewEvent.chatLoaded] to detect if chat is loaded.
   /// Parameter [data] in JSON string format
   /// Parameter [allMultiThreadStrategy] multithread strategy flag, true -> ALL, false -> ACTIVE
-  void sendContextualData(String data, bool allMultiThreadStrategy) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> sendContextualData(String data, bool allMultiThreadStrategy) async {
     await _channel.invokeMethod(
       'sendContextualData',
       {
@@ -157,19 +159,25 @@ class ChatViewController {
   /// If you set widget theme before chat is initialized by `InAppChatView.init` the theme will be used once chat is loaded.
   ///
   /// Parameter [widgetTheme] unique theme name, empty or blank value is ignored.
-  void setWidgetTheme(String widgetTheme) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> setWidgetTheme(String widgetTheme) async {
     await _channel.invokeMethod('setWidgetTheme', widgetTheme);
   }
 
   /// Sends draft message to be show in chat to peer's chat.
   /// Parameter [draft] message to be sent
-  void sendChatMessageDraft(String draft) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> sendChatMessageDraft(String draft) async {
     await _channel.invokeMethod('sendChatMessageDraft', draft);
   }
 
   /// Sends message to the chat.
   /// Parameter [message] message to be send, max length allowed is 4096 characters
-  void sendChatMessage(String message) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> sendChatMessage(String message) async {
     final Map<String, dynamic> args = <String, dynamic>{};
     args['message'] = message;
     await _channel.invokeMethod('sendChatMessage', args);
@@ -177,7 +185,9 @@ class ChatViewController {
 
   /// Sends attachment to the chat.
   /// Parameter [attachment] attachment to be send
-  void sendChatAttachment(ChatViewAttachmentData attachment) async {
+  ///
+  /// Await the returned [Future] for the native response and to catch errors.
+  Future<void> sendChatAttachment(ChatViewAttachmentData attachment) async {
     final Map<String, dynamic> args = attachment.toJson();
     await _channel.invokeMethod('sendChatMessage', args);
   }

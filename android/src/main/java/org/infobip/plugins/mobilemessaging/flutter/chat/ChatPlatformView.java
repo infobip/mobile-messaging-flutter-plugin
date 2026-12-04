@@ -176,11 +176,11 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
     private void sendContextualData(MethodCall call, final MethodChannel.Result result) {
         if (fragment != null && fragment.isAdded()) {
             String data = call.argument("data");
-            String chatMultiThreadStrategy = call.argument("chatMultiThreadStrategy");
-            if (data == null || data.isEmpty() || chatMultiThreadStrategy == null) {
+            Boolean allMultiThreadStrategy = call.argument("allMultiThreadStrategy");
+            if (data == null || data.isEmpty() || allMultiThreadStrategy == null) {
                 result.error(ErrorCodes.CHAT_VIEW_ERROR.getErrorCode(), "Cannot send contextual data. Data or allMultiThreadStrategy is missing.", null);
             } else {
-                fragment.sendContextualData(data, MultithreadStrategy.valueOf(chatMultiThreadStrategy));
+                fragment.sendContextualData(data, allMultiThreadStrategy ? MultithreadStrategy.ALL : MultithreadStrategy.ACTIVE);
                 result.success(RESULT_SUCCESS);
             }
         } else {
