@@ -1,3 +1,18 @@
+# 11.0.0
+## SDK Versions
+- Android [16.7.0]
+- iOS [16.0.0]
+
+## Removed
+- **CocoaPods integration for iOS is no longer supported.** 
+    - From this version, the iOS part of the plugin is integrated only via Swift Package Manager (CocoaPods trunk has been read-only since 2 December 2026). 
+    - Plugin versions below 11.0.0 remain available for CocoaPods. To migrate, follow the [migration guide (from 10.x to 11.0)](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Migration-Guides#migration-from-10x-to-110).
+- An Objective-C `AppDelegate.m` is no longer supported, as it required the CocoaPods integration. Use a Swift `AppDelegate.swift`.
+
+## Changed
+- Minimum supported Flutter version is now **3.44.0**, with Swift Package Manager enabled for iOS (`flutter config --enable-swift-package-manager`).
+- `MobileMessagingPluginApplicationDelegate` is now provided by the native iOS SDK instead of the plugin. 
+    - Its API is unchanged. In `ios/Runner/AppDelegate.swift`, replace `import infobip_mobilemessaging` with `import MobileMessaging`.
 # 10.5.0
 ## SDK Versions
 - Android [16.7.0]
