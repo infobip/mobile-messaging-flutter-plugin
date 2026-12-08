@@ -9,13 +9,9 @@
 import Flutter
 import UIKit
 import MobileMessaging
-#if canImport(InAppChat)
 import InAppChat
-#endif
-#if canImport(MobileMessagingInbox)
 import MobileMessagingInbox
-#endif
-#if WEBRTCUI_ENABLED && canImport(WebRTCUI)
+#if WEBRTCUI_ENABLED
 import WebRTCUI
 #endif
 
@@ -1008,8 +1004,8 @@ public class InfobipMobilemessagingPlugin: NSObject, FlutterPlugin {
 #else
         return result(
             FlutterError( code: "errorWebRTCUIResult",
-                          message: "[WebRTCUI] Not imported properly in podfile: library cannot be used.",
-                          details: "[WebRTCUI] Not imported properly in podfile: library cannot be used." ))
+                          message: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved.",
+                          details: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved." ))
 #endif
     }
     
@@ -1019,8 +1015,8 @@ public class InfobipMobilemessagingPlugin: NSObject, FlutterPlugin {
 #else
         return result(
             FlutterError( code: "errorWebRTCUIResult",
-                          message: "[WebRTCUI] Not imported properly in podfile: library cannot be used.",
-                          details: "[WebRTCUI] Not imported properly in podfile: library cannot be used." ))
+                          message: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved.",
+                          details: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved." ))
 #endif
     }
     
@@ -1040,8 +1036,8 @@ public class InfobipMobilemessagingPlugin: NSObject, FlutterPlugin {
 #else
         return result(
             FlutterError( code: "errorWebRTCUIResult",
-                          message: "[WebRTCUI] Not imported properly in podfile: library cannot be used.",
-                          details: "[WebRTCUI] Not imported properly in podfile: library cannot be used." ))
+                          message: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved.",
+                          details: "[WebRTCUI] Rebuild with INFOBIP_WEBRTCUI_ENABLED=1 when Swift packages are resolved." ))
 #endif
     }
     

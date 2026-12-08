@@ -9,9 +9,7 @@
 import UIKit
 import Flutter
 import MobileMessaging
-#if canImport(InAppChat)
 import InAppChat
-#endif
 
 enum Constants {
     static let resultSuccess = "success"

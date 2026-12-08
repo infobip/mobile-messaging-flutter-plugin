@@ -8,12 +8,16 @@
 build/
 
 .metadata
+android/.idea/*
 .idea/*
 !.idea/copyright/
 !.idea/copyright/**
 *.iml
 
 pubspec.lock
+
+# SPM
+Package.resolved
 
 # Claude
 Claude.md

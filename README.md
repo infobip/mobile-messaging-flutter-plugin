@@ -7,14 +7,15 @@ The document describes plugin integration steps for your Flutter project.
 * [Quick start guide](#quick-start-guide)
 
 ## Requirements
-- Flutter:
-  - If using CocoaPods: 3.16.0+
-  - If using Swift Package Manager (SPM): 3.24.0+
+- Flutter 3.44.0+
 
 - For iOS project:
-  - Xcode 16.x
+  - Xcode 16 or newer
   - Minimum deployment target 15.0
-  - CocoaPods 1.16.2
+  - Enabled Swift Package Manager (SPM)
+
+> ### Notice
+> From plugin version 11.0.0 the iOS side of the plugin is integrated **only via Swift Package Manager**. CocoaPods integration is **DEPRECATED** and supported by plugin versions below 11.0.0 only. To migrate, follow the [migration guide](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Migration-Guides#migration-from-10x-to-110).
 
 - For Android project:
   - Android Studio
@@ -29,14 +30,14 @@ This guide is designed to get you up and running with Mobile Messaging SDK plugi
 2. Add MobileMessaging plugin by running:
 
 ```css
-$ pub get infobip_mobilemessaging
+flutter pub add 'infobip_mobilemessaging:^11.0.0'
 ```
 
 3. It will add it to dependencies at `pubspec.yaml`:
 
   ```yaml
   dependencies:
-    infobip_mobilemessaging: '^10.0.0'
+    infobip_mobilemessaging: '^11.0.0'
 
   ```
 
@@ -46,71 +47,35 @@ $ pub get infobip_mobilemessaging
 
    - **iOS**
 
-       The plugin ships both a CocoaPods podspec and a Swift Package Manager manifest, so your app can integrate it with either dependency manager.
+       The plugin is integrated via Swift Package Manager (see [Swift Package Manager integration](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Swift-Package-Manager-integration)).
 
-       #### Dependency manager setup
+       1. Enable Swift Package Manager and resolve the Flutter dependencies:
 
-       <details open><summary><b>CocoaPods</b></summary>
+          ```bash
+          flutter config --enable-swift-package-manager
+          flutter pub get
+          flutter build ios --config-only
+          ```
 
-       1. Update the `ios/Podfile` with iOS deployment target platform 15.0 - `platform :ios, '15.0'` if needed, and perform in Terminal `cd ios && pod install`
+          Flutter adds the plugin through `FlutterGeneratedPluginSwiftPackage`. Keep `ios/Runner.xcworkspace` and open it in Xcode. Set the iOS deployment target to 15.0 or higher. Link the native package's `MobileMessaging` product to **Runner** for the direct import below, using the same package and version as the plugin's `Package.swift`.
 
-       </details>
+       2. In `ios/Runner/AppDelegate.swift`, register plugins in the implicit engine callback, then install the Mobile Messaging delegate so it can receive native push callbacks:
 
-       <details><summary><b>Swift Package Manager</b></summary>
+          ```swift
+          import Flutter
+          import UIKit
+          import MobileMessaging
 
-       1. Make sure your project uses Flutter 3.24+ with Swift Package Manager support enabled. To enable SPM, run the following command:
-        ```bash
-        flutter config --enable-swift-package-manager
-        ``` 
-        - see [Flutter's Swift Package Manager docs](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers) for more information.
-       2. Run `flutter pub get` - Flutter reads the plugin's `Package.swift` and wires it into `FlutterGeneratedPluginSwiftPackage` automatically. No manual Xcode project changes are required for the main app target.
-       3. Set the iOS deployment target to 15.0.
+          @main
+          @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+            func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+              GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+              MobileMessagingPluginApplicationDelegate.install()
+            }
+          }
+          ```
 
-       </details>
-
-       2. Import MobileMessaging and add `MobileMessagingPluginApplicationDelegate.install()` into `<ProjectName>/ios/Runner/AppDelegate.swift` (this is required for OS callbacks such as `didRegisterForRemoteNotifications` to be intercepted by native MobileMessaging SDK). 
-       - If using SPM, import the `infobip_mobilemessaging` dependency.
-       - If using CocoaPods, import the `MobileMessaging` depdendency.
-       The AppDelegate should now look like the following:
-        ```swift
-               import UIKit
-               import Flutter
-               // if using Swift Package Manager, import the infobip_mobilemessaging dependency
-               import infobip_mobilemessaging
-               // if using CocoaPods, import the MobileMessaging dependency
-               import MobileMessaging 
-
-               @main
-               @objc class AppDelegate: FlutterAppDelegate {
-                 override func application(
-                    _ application: UIApplication,
-                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-                  ) -> Bool {
-                     ...
-                     MobileMessagingPluginApplicationDelegate.install()
-                     ...
-                  }
-                }
-               ...
-        ```
-
-       > ### Notice
-       > An Objective-C `AppDelegate.m` is only supported with the CocoaPods integration:
-       > ```objc
-       >        ...
-       >        @import MobileMessaging;
-       >
-       >        @implementation AppDelegate
-       >
-       >        - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-       >        {
-       >            ...
-       >            [MobileMessagingPluginApplicationDelegate install];
-       >            ...
-       >        }
-       >        ...
-       > ```
-       > Swift Package Manager integration requires a Swift `AppDelegate.swift`.
+          If your app already has this callback, add the install call after plugin registration. For plugin 11.0.0 and later, use a Swift `AppDelegate.swift`; an Objective-C `AppDelegate.m` is not supported. To opt into WebRTCUI, set `INFOBIP_WEBRTCUI_ENABLED=1` in the environment that resolves the Swift packages.
 
        3. Configure your project to support Push Notification as described in item 2 of [iOS integration quick start guide](https://github.com/infobip/mobile-messaging-sdk-ios#quick-start-guide)
        4. [Integrate Notification Service Extension](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Delivery-improvements-and-rich-content-notifications) into your app in order to obtain:
