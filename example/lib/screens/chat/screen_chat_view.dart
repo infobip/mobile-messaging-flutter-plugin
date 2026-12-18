@@ -9,6 +9,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:infobip_mobilemessaging/models/chat/chat_ui_mode.dart';
 import 'package:infobip_mobilemessaging/models/chat/chat_view.dart';
 import 'package:infobip_mobilemessaging/models/chat/chat_view_event.dart';
 
@@ -24,6 +25,7 @@ class ChatViewScreen extends StatefulWidget {
 
 class _ChatViewScreenState extends State<ChatViewScreen> {
   ChatViewController? _chatViewController;
+  ChatUIMode uiMode = ChatUIMode.light;
 
   @override
   void initState() {
@@ -60,8 +62,13 @@ class _ChatViewScreenState extends State<ChatViewScreen> {
           ),
           actions: [
             IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.call),
+              onPressed: () {
+                setState(() {
+                  uiMode = uiMode == ChatUIMode.light ? ChatUIMode.dark : ChatUIMode.light;
+                  _chatViewController?.setUIMode(uiMode);
+                });
+              },
+                icon: Icon(uiMode == ChatUIMode.light ? Icons.dark_mode : Icons.sunny),
             ),
             IconButton(
               onPressed: () {},
@@ -86,6 +93,7 @@ class _ChatViewScreenState extends State<ChatViewScreen> {
   void _onNativeViewCreated(ChatViewController controller) {
     _chatViewController = controller;
     _subscribeToEvents();
+    controller.setUIMode(uiMode);
     // Uncomment to use custom exception handler
     // _setCustomErrorHandler();
   }

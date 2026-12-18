@@ -28,12 +28,14 @@ import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetThreads;
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetView;
 import org.infobip.mobile.messaging.chat.models.MessagePayload;
 import org.infobip.mobile.messaging.chat.view.InAppChatFragment;
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode;
 import org.infobip.plugins.mobilemessaging.flutter.common.ErrorCodes;
 import org.infobip.plugins.mobilemessaging.flutter.common.StreamHandler;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Locale;
 import java.util.Map;
 
 import androidx.annotation.NonNull;
@@ -58,6 +60,7 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
     private StreamHandler eventHandler = new StreamHandler(TAG, false);
     private FragmentContainerView container;
     private InAppChatFragment fragment;
+    private InAppChatUiMode pendingUiMode;
     private FragmentManager fm;
     private Context context;
     private static boolean useCustomErrorHandler = false;
@@ -104,6 +107,10 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
                         fm.beginTransaction()
                                 .replace(container.getId(), fragment, InAppChatFragment.class.getSimpleName())
                                 .commitNow();
+                        if (pendingUiMode != null) {
+                            fragment.setUiMode(pendingUiMode);
+                            pendingUiMode = null;
+                        }
                     }
                 }
             });
@@ -131,6 +138,9 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
             case "setLanguage":
                 setLanguage(call, result);
                 break;
+            case "setUIMode":
+                setUiMode(call, result);
+                break;
             case "sendContextualData":
                 sendContextualData(call, result);
                 break;
@@ -155,6 +165,20 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
             default:
                 result.notImplemented();
                 break;
+        }
+    }
+
+    private void setUiMode(MethodCall call, final MethodChannel.Result result) {
+        try {
+            InAppChatUiMode uiMode = InAppChatUiMode.valueOf(call.arguments.toString().toUpperCase(Locale.ROOT));
+            if (fragment != null && fragment.isAdded()) {
+                fragment.setUiMode(uiMode);
+            } else {
+                pendingUiMode = uiMode;
+            }
+            result.success(RESULT_SUCCESS);
+        } catch (Exception e) {
+            result.error(ErrorCodes.CHAT_VIEW_ERROR.getErrorCode(), "Cannot set in app chat UI mode.", e.getMessage());
         }
     }
 
@@ -385,6 +409,11 @@ public class ChatPlatformView implements PlatformView, MethodCallHandler {
             @Override
             public boolean onChatUrlInteracted(@NonNull String url) {
                 return false;
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                //Chat UI mode was set
             }
 
         };

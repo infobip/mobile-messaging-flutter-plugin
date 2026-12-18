@@ -55,6 +55,7 @@ import org.infobip.mobile.messaging.chat.core.InAppChatException;
 import org.infobip.mobile.messaging.chat.core.MultithreadStrategy;
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetLanguage;
 import org.infobip.mobile.messaging.chat.view.InAppChatErrorsHandler;
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode;
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatTheme;
 import org.infobip.mobile.messaging.chat.view.styles.PluginChatCustomization;
 import org.infobip.mobile.messaging.chat.view.styles.PluginChatCustomization.DrawableLoader;
@@ -98,6 +99,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
@@ -239,6 +241,9 @@ public class InfobipMobilemessagingPlugin implements FlutterPlugin, MethodCallHa
                 break;
             case "setLanguage":
                 setLanguage(call, result);
+                break;
+            case "setUIMode":
+                setUiMode(call, result);
                 break;
             case "sendContextualData":
                 sendContextualData(call, result);
@@ -1009,6 +1014,16 @@ public class InfobipMobilemessagingPlugin implements FlutterPlugin, MethodCallHa
 
     private void resetMessageCounter() {
         InAppChat.getInstance(activity.getApplication()).resetMessageCounter();
+    }
+
+    private void setUiMode(MethodCall call, final MethodChannel.Result result) {
+        try {
+            InAppChatUiMode uiMode = InAppChatUiMode.valueOf(call.arguments.toString().toUpperCase(Locale.ROOT));
+            InAppChat.getInstance(activity.getApplication()).setUiMode(uiMode);
+            result.success(null);
+        } catch (Exception e) {
+            result.error(ErrorCodes.SET_UI_MODE_ERROR.getErrorCode(), "Cannot set in app chat UI mode.", e.getMessage());
+        }
     }
 
     private void setLanguage(MethodCall call, final MethodChannel.Result result) {

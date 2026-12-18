@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 
 import '../library_event.dart';
 import 'chat_exception.dart';
+import 'chat_ui_mode.dart';
 import 'chat_view_attachment.dart';
 import 'chat_view_event.dart';
 import 'widget_info.dart';
@@ -133,6 +134,11 @@ class ChatViewController {
     await _channel.invokeMethod('setLanguage', language);
   }
 
+  /// Sets the UI mode of the chat.
+  Future<void> setUIMode(ChatUIMode mode) async {
+    await _channel.invokeMethod('setUIMode', mode.name);
+  }
+
   /// Set contextual data of the chat.
   /// If the function is called when the chat is loaded data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
   /// Every function invocation will overwrite the previous contextual data.
@@ -151,16 +157,18 @@ class ChatViewController {
     );
   }
 
-  /// Set the theme of the Livechat Widget.
+  /// Set the theme of the Livechat Widget for the legacy chat design.
   /// You can define widget themes in [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) in Infobip Portal, section `Advanced customization`.
   /// Please check widget [documentation](https://www.infobip.com/docs/live-chat/widget-customization) for more details.
   ///
   /// Function allows to change widget theme while chat is shown - in runtime.
   /// If you set widget theme before chat is initialized by `InAppChatView.init` the theme will be used once chat is loaded.
   ///
-  /// Parameter [widgetTheme] unique theme name, empty or blank value is ignored.
+  /// Use the new chat design together with [setUIMode] instead.
   ///
+  /// Parameter [widgetTheme] unique theme name, empty or blank value is ignored.
   /// Await the returned [Future] for the native response and to catch errors.
+  @Deprecated('Legacy chat design only. Use the new chat design together with setUIMode().')
   Future<void> setWidgetTheme(String widgetTheme) async {
     await _channel.invokeMethod('setWidgetTheme', widgetTheme);
   }

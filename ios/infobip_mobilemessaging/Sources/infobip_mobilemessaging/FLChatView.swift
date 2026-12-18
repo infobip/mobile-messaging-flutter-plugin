@@ -156,6 +156,9 @@ public class FLChatView: NSObject, FlutterPlatformView {
         switch call.method {
         case "setLanguage":
             setLanguage(call: call, result: result)
+        case "setUIMode":
+            // Per-view color mode is Android-only. iOS uses the global chat mode.
+            result(nil)
         case "sendContextualData":
             sendContextualData(call: call, result: result)
         case "showThreadsList":

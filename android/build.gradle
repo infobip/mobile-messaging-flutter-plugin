@@ -22,7 +22,7 @@ rootProject.allprojects {
 }
 
 ext {
-    mm_version = "16.7.0"
+    mm_version = "16.9.0"
     mm_minSdkVersion = 23
     mm_compileSdkVersion = 37
     mm_kotlinVersion = "2.1.21"
@@ -56,7 +56,9 @@ dependencies {
         transitive = true
     }
     implementation "com.infobip:infobip-mobile-messaging-android-resources:$mm_version@aar"
-    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:$mm_version@aar"
+    implementation("com.infobip:infobip-mobile-messaging-android-chat-sdk:$mm_version@aar") {
+        transitive = true
+    }
     implementation "com.infobip:infobip-mobile-messaging-android-inbox-sdk:$mm_version@aar"
     if (withWebRTCUI.toBoolean()) {
         implementation("com.infobip:infobip-rtc-ui:$mm_version") {

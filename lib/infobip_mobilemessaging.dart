@@ -16,6 +16,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'models/chat/chat_exception.dart';
+import 'models/chat/chat_multithread_strategies.dart';
+import 'models/chat/chat_ui_mode.dart';
 import 'models/configurations/configuration.dart';
 import 'models/data/installation.dart';
 import 'models/data/message.dart';
@@ -27,10 +29,7 @@ import 'models/inbox/inbox.dart';
 import 'models/library_event.dart';
 import 'models/message_storage/default_message_storage.dart';
 import 'models/message_storage/message_storage.dart';
-
-/// Enum with possible multithread strategies of LiveChat.
-// ignore: constant_identifier_names, public_member_api_docs
-enum ChatMultithreadStrategies { ALL, ALL_PLUS_NEW, ACTIVE }
+export 'models/chat/chat_multithread_strategies.dart';
 
 /// Infobip Mobile Messaging class.
 class InfobipMobilemessaging {
@@ -324,7 +323,10 @@ class InfobipMobilemessaging {
     await _channel.invokeMethod('showChat', shouldBePresentedModallyIOS);
   }
 
-  /// Sets chat customization.
+  /// Sets chat customization for the legacy chat design.
+  ///
+  /// Use the new chat design together with [setUIMode] instead.
+  @Deprecated('Legacy chat design only. Use the new chat design together with setUIMode().')
   static Future<void> setChatCustomization(ChatCustomization customization) async {
     await _channel.invokeMethod('setChatCustomization', jsonEncode(customization.toJson()));
   }
@@ -354,10 +356,17 @@ class InfobipMobilemessaging {
   /// MobileMessaging automatically resets the counter when chat is opened.
   static Future<void> resetMessageCounter() async => await _channel.invokeMethod('resetMessageCounter');
 
+  /// Sets the in-app chat color mode before opening chat on Android; on iOS
+  /// it also updates the current chat.
+  static Future<void> setUIMode(ChatUIMode mode) async => await _channel.invokeMethod('setUIMode', mode.name);
+
   /// Sets the language of the widget, in locale format e.g.: `en-US`.
   static Future<void> setLanguage(String language) async => await _channel.invokeMethod('setLanguage', language);
 
-  /// Sets the theme of the Livechat widget.
+  /// Sets the theme of the Livechat widget for the legacy chat design.
+  ///
+  /// Use the new chat design together with [setUIMode] instead.
+  @Deprecated('Legacy chat design only. Use the new chat design together with setUIMode().')
   static Future<void> setWidgetTheme(String widgetTheme) async =>
       await _channel.invokeMethod('setWidgetTheme', widgetTheme);
 

@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:infobip_mobilemessaging/infobip_mobilemessaging.dart';
+import 'package:infobip_mobilemessaging/models/chat/chat_ui_mode.dart';
 import 'package:infobip_mobilemessaging/models/configurations/configuration.dart';
 
 import '../../../utils/chat_language.dart';
@@ -25,6 +26,7 @@ class ChatExamples {
       ChatCustomization customization = ChatCustomization(
         shouldHandleKeyboardAppearance: isHandledNatively,
       );
+      // ignore: deprecated_member_use
       InfobipMobilemessaging.setChatCustomization(customization);
     }
   }
@@ -45,13 +47,10 @@ class ChatExamples {
         },
       ),
       SimpleDialogOption(
-        child: const Text('Show chat screen customized'),
-        onPressed: () {
-          InfobipMobilemessaging.setChatCustomization(
-            chat_customization.customBranding,
-          );
-          InfobipMobilemessaging.setWidgetTheme('dark');
-          InfobipMobilemessaging.showChat();
+        child: const Text('Chat customization options'),
+        onPressed: () async {
+          Navigator.pop(context);
+          await _showChatCustomizationOptionsDialog(context);
         },
       ),
       SimpleDialogOption(
@@ -113,6 +112,64 @@ class ChatExamples {
       context: context,
       builder: (BuildContext context) => dialog,
     );
+  }
+
+  static Future<void> _showChatCustomizationOptionsDialog(
+    BuildContext context,
+  ) async {
+    final children = <Widget>[
+      SimpleDialogOption(
+        child: const Text('[New design only] Use light chat UI mode'),
+        onPressed: () async {
+          Navigator.pop(context);
+          await _showChatWithUiMode(ChatUIMode.light);
+        },
+      ),
+      SimpleDialogOption(
+        child: const Text('[New design only] Use dark chat mode'),
+        onPressed: () async {
+          Navigator.pop(context);
+          await _showChatWithUiMode(ChatUIMode.dark);
+        },
+      ),
+      SimpleDialogOption(
+        child: const Text('[New design only] Use system color chat mode'),
+        onPressed: () async {
+          Navigator.pop(context);
+          await _showChatWithUiMode(ChatUIMode.auto);
+        },
+      ),
+      SimpleDialogOption(
+        child: const Text('[Legacy design only] Show chat screen customized'),
+        onPressed: () async {
+          Navigator.pop(context);
+          await _showLegacyCustomizedChat();
+        },
+      ),
+    ];
+
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => SimpleDialog(
+        title: const Text('Chat customization options'),
+        children: children,
+      ),
+    );
+  }
+
+  static Future<void> _showChatWithUiMode(ChatUIMode uiMode) async {
+    await InfobipMobilemessaging.setUIMode(uiMode);
+    await InfobipMobilemessaging.showChat();
+  }
+
+  static Future<void> _showLegacyCustomizedChat() async {
+    // ignore: deprecated_member_use
+    await InfobipMobilemessaging.setChatCustomization(
+      chat_customization.customBranding,
+    );
+    // ignore: deprecated_member_use
+    await InfobipMobilemessaging.setWidgetTheme('dark');
+    await InfobipMobilemessaging.showChat();
   }
 
   static showChatLanguageDialog(BuildContext context) {
