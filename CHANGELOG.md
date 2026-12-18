@@ -1,3 +1,10 @@
+# 11.1.0
+## SDK Versions
+- Android [16.9.0]
+- iOS [16.1.0]
+
+## Added
+- New in-app chat design, read more in documentation
 # 11.0.0
 ## SDK Versions
 - Android [16.7.0]
